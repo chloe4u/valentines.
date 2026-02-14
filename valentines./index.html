@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Special Person</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+overflow:hidden;
+
+/* BACKGROUND ANGKASA PINK */
+background: radial-gradient(circle at center,#ff9ed1,#ff6fb0,#ff4fa3,#2b003a);
+}
+
+/* BINTANG */
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+animation:blink 2s infinite;
+}
+@keyframes blink{
+0%,100%{opacity:.2}
+50%{opacity:1}
+}
+
+/* LOVE */
+.heart{
+position:fixed;
+top:-10px;
+font-size:18px;
+animation:fall linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+.wrap{text-align:center;}
+
+.title{
+color:white;
+font-size:28px;
+margin-bottom:20px;
+text-shadow:0 0 20px hotpink;
+}
+
+/* AMPlOP */
+.envelope{
+position:relative;
+width:340px;
+height:260px;
+background:#ff6fb0;
+border-radius:16px;
+cursor:pointer;
+box-shadow:0 0 50px rgba(255,0,120,0.7);
+margin:auto;
+overflow:hidden;
+}
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ff9ac9;
+clip-path:polygon(0 0,50% 60%,100% 0);
+transform-origin:top;
+transition:.6s;
+z-index:3;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+/* KARTU DALAM */
+.card{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+padding:22px;
+box-sizing:border-box;
+border-radius:16px;
+transform:translateY(0);   /* FIX OFFSIDE */
+opacity:0;
+transition:.6s;
+overflow:auto;
+z-index:2;
+
+/* FOTO TRANSPARAN */
+background:
+linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),
+url("foto.jpg");
+background-size:cover;
+background-position:center;
+}
+
+.open .card{
+opacity:1;
+}
+
+.text{
+white-space:pre-line;
+font-size:14px;
+line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+<div class="title">For my special person 💖</div>
+
+<audio id="music" src="musik.mp3" loop></audio>
+
+<div class="envelope" onclick="openLetter(this)">
+<div class="flap"></div>
+
+<div class="card">
+<h3>Ayi sayang 🤍</h3>
+<div id="text" class="text"></div>
+</div>
+
+</div>
+</div>
+
+<script>
+const msg=`Happy valentine’s day my love, my sweetheart💖.
+My goals is to make you the happiest I can and treat you the way you’ve always wanted to be treated and loved,
+
+dan klo semisal gaada satu orang pun bangga ke kamu maka aku akan jadi orang pertama yang selalu apresiasi kerja kerasmu.
+
+semoga hidup kamu selalu dikelilingi hal baik and always be a good girl,
+i always pray for u.
+please take care of yourself i love you so much and i don’t want anything bad to happen to you,
+i love you sayang🤍.
+
+maaf ya cuma bisa gini bikinnya tapi aku bikinnya niat dan tulus kok buat kamu,
+mhmm i hope u like it…`;
+
+let i=0;
+
+function type(){
+if(i<msg.length){
+document.getElementById("text").innerHTML+=msg.charAt(i);
+i++;
+setTimeout(type,25);
+}
+}
+
+function openLetter(el){
+el.classList.add("open");
+document.getElementById("music").play().catch(()=>{});
+setTimeout(type,600);
+}
+
+/* LOVE */
+setInterval(()=>{
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+
+/* STAR */
+for(let i=0;i<80;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+s.style.animationDelay=Math.random()*2+"s";
+document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
